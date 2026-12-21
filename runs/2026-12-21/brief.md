@@ -1,0 +1,94 @@
+## Section 1: Top 5 Papers
+
+1. **Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training**  
+   **Authors:** Weize Liu, Yunhao Wang, Zongxia Li, Chen Qian, Chengcheng Xu, Jiangtao Guan, Feng Zhang  
+   **Venue/source:** arXiv; accepted to ICLR 2027  
+   **Date:** submitted December 17, 2026  
+   **Link:** arXiv. ([arxiv.org](https://arxiv.org/abs/2612.29491))  
+   **Summary:** Web2LongTraj is a notable shift from environment-first agent-data generation to corpus-first trajectory mining. The paper screens 317M web records, extracts 1.15M audited trajectories, then expands them into 10.6B long-horizon trajectory tokens using dependency-stretching and artifact-stitching operators. The strongest idea is not simply “more agent data,” but source-grounded compilation of naturally occurring multi-step work into auditable action/outcome traces. Mid-training OLMo-3 models improves tool use, multi-step interaction, memory, and coding benchmarks while preserving general capabilities. This is relevant to synthetic data, agent evaluation, data provenance, and simulation-for-learning.  
+   **Why you should care:** It gives a credible recipe for scaling long-horizon supervision without hand-building simulators for every environment.
+
+2. **Guiding ML Research Agents through Effect Prediction and Observation**  
+   **Authors:** Han Guo, Peijia Qin, Ruiyi Zhang, Pengtao Xie  
+   **Venue/source:** arXiv  
+   **Date:** submitted December 18, 2026  
+   **Link:** arXiv. ([arxiv.org](https://arxiv.org/abs/2612.30312))  
+   **Summary:** This paper attacks a core failure mode in ML research agents: validation score changes do not tell the agent whether its proposed mechanism worked. The proposed EffectPreconception framework forces an agent to state a testable predicted effect of each edit before execution, observes whether that effect occurred, and stores evidence in a persistent ledger that informs future proposals. The reported gains on Autoresearch, MLE-bench Lite, and PostTrainBench suggest that agents improve when they reason about structural hypotheses, not just scalar objective deltas. This is an important bridge between automated ML, experimental design, and scientific-method scaffolding.  
+   **Why you should care:** It treats research-agent optimization as hypothesis testing with evidence ledgers, not blind leaderboard hill-climbing.
+
+3. **MappedAttention: Grouping Similar Keys into Virtual Pages for Sparse Attention**  
+   **Authors:** Xiangzhong Ye, Qiuzhen Lin, Xiangtao Li, Ka-Chun Wong  
+   **Venue/source:** arXiv  
+   **Date:** submitted December 18, 2026  
+   **Link:** arXiv. ([arxiv.org](https://arxiv.org/abs/2612.30315))  
+   **Summary:** MappedAttention is a training-free routing improvement for native sparse attention. Instead of making larger contiguous pages—which mixes unrelated tokens—it groups blocks into virtual pages using key similarity, rotary span, and a causal online rule, without moving the KV cache. The reported result is a much faster router at million-token contexts, with lower router-key reads via split-plane NVFP4 page keys and no calibration. The work matters because long-context inference is increasingly dominated by memory and routing costs, and because database-style page grouping is reappearing inside neural sequence systems.  
+   **Why you should care:** It is a practical long-context systems idea with conceptual overlap to vector indexing, cache layout, and semantic paging.
+
+4. **Easy Scaling with Batched Transformers**  
+   **Authors:** Yuhang Zhou, Jianyu Wang, Xiangjun Fan, Chong Wang  
+   **Venue/source:** arXiv  
+   **Date:** submitted December 18, 2026  
+   **Link:** arXiv. ([arxiv.org](https://arxiv.org/abs/2612.31170))  
+   **Summary:** Batched Transformers introduce multiple narrow transformer “lanes” with separate weights whose residual streams are mixed after each sublayer by a learned doubly stochastic matrix. The key promise is experimental: one can train reduced-lane slices that preserve the target lane shape, then extrapolate only across the lane-count axis. The authors report that a two-lane slice forecasted the final loss of a 4.5B-parameter run within 1.3 milli-nats using a small fraction of target compute. The method is interesting as both an architecture and a scaling-law instrument: it tries to make large-run forecasting more faithful than ordinary small-model ladders.  
+   **Why you should care:** It offers a new axis for model scaling experiments that could reduce the cost of de-risking large training runs.
+
+5. **SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions**  
+   **Authors:** Ethan Mendes, Syrine Belakaria, Alan Ritter, Jennifer Neville, Jihoon Tack  
+   **Venue/source:** arXiv  
+   **Date:** submitted December 18, 2026  
+   **Link:** arXiv. ([arxiv.org](https://arxiv.org/abs/2612.31328))  
+   **Summary:** SOLO addresses a persistent bottleneck in agent RL: realistic online environments are expensive or unavailable, while behavior cloning from logs often collapses under distribution shift. The method turns recorded interactions into self-supervised on-policy tasks by replacing actions or observations with plausible alternatives and rewarding the policy for identifying them. The paper reports that SOLO outperforms behavior cloning and world-model baselines, initializes online RL effectively, and transfers to harder or new tasks where behavior cloning fails. This is a useful alternative to both pure offline imitation and costly simulator construction.  
+   **Why you should care:** It converts static trajectory logs into a training signal for environment-dynamics reasoning, which is exactly what many data-agent settings lack.
+
+## Section 2: Venue Watch
+
+**arXiv cs.LG, December 21 new-submission stream.** The Monday stream was large—143 new cs.LG submissions out of 422 total entries—and skewed heavily toward agent training/evaluation, long-context systems, scaling-law instrumentation, and LLM reasoning RL. Besides the Top 5 papers above, notable clusters included Credit-Guided Scaffolding for sparse-reward RLVR, white-box auditing of black-box LLM reasoning, priority-aware LLM routing, sparse-attention paging, seed-noise accounting for pretraining recipes, and agentic search/beam-control work. The signal is that “agent evaluation” and “training from trajectories” are becoming an infrastructure problem, not merely a benchmark problem. ([borowiecki.dev](https://borowiecki.dev/list/cs.LG/new?utm_source=openai))
+
+**arXiv cs.DB, December 18 batch / current database stream.** Because arXiv posts no weekend papers, the freshest cs.DB page in the crawl was the December 18 batch. The most relevant items were: user-intent clarification for Text-to-SQL over BIRD; fuzzy joins using shared, non-key features for ML; optimal join-tree selection for acyclic joins with a DuckDB planner implementation; adaptive leader management for BFT data systems; and privacy-preserving stream joins. The database community continues to converge with Adam’s interests around semantic query processing, Text-to-SQL correctness, data integration, vector/search systems, and privacy-preserving operators. ([borowiecki.dev](https://borowiecki.dev/list/cs.DB/new))
+
+**TMLR December 2026 stream.** The visible December stream has broadened beyond core ML algorithms into agents, off-policy inference, long context, biomedical encoders, spreadsheet/table representations, conformal robustness, KV-cache geometry, tabular preprocessing robustness, and scientific interpolation. Newly visible items around “Correct Components, Worse Agents,” “Adaptive Off-Policy Inference for M-Estimators Under Model Misspecification,” “WebOperator,” “InfiniteHiP,” and “Preprocessing Robustness in Heterogeneous Tabular Learning” are worth tracking as individual candidates if they develop into artifacts or become better-documented. ([jmlr.org](https://jmlr.org/tmlr/papers/))
+
+## Section 3: Emerging Trends
+
+- **Agent training is moving from outcomes to evidence.** Several papers now add ledgers, effect predictions, trajectory provenance, or counterfactual trajectory checks, suggesting that agent research is rediscovering experimental design and causal debugging.
+- **Long-context systems are becoming database-like.** MappedAttention’s virtual pages, KV/page routing, cache layout, and sparse-routing costs look increasingly like physical query planning and index design.
+- **Semantic query processing is splitting into certification layers.** Recent cs.DB work emphasizes precision/recall guarantees, cached semantic views, clarification protocols, proof-carrying outputs, and verified SQL rewrites rather than raw LLM accuracy.
+- **Scaling-law methodology is getting more experimental-design aware.** Batched Transformers, seed-noise accounting, and benchmark-as-measure papers all push toward cheaper but statistically defensible scale forecasting.
+- **Trajectory logs are becoming pretraining data.** Web2LongTraj and SOLO both treat recorded behavior as reusable supervision, but with different assumptions: source-grounded compilation versus self-supervised environment-dynamics perturbation.
+
+## Section 4: Worth Watching
+
+- **Credit-Guided Scaffolding for Reinforcement Learning of LLM Reasoning** — transiently exposes the student to teacher reasoning and fades scaffolding back to ordinary verifiable-reward RL; promising for sparse-reward reasoning tasks, though probably less broadly foundational than SOLO/Web2LongTraj. ([borowiecki.dev](https://borowiecki.dev/list/cs.LG/new))
+- **Optimal Optimization of Optimal Joins / ESP for DuckDB** — a linear-time algorithm for constructing an optimal join tree for α-acyclic queries, with a practical DuckDB planner implementation; relevant to query optimization and data-agent backends. ([borowiecki.dev](https://borowiecki.dev/list/cs.DB/new))
+- **User-Intent Alignment in Text-to-SQL** — compares business-intent clarification and SQL-realization clarification on BIRD, with a useful taxonomy of regression mechanisms even under oracle-assisted interaction. ([borowiecki.dev](https://borowiecki.dev/list/cs.DB/new))
+- **Correct Components, Worse Agents: Evidence of Composition Tax in Tool-Using LLM Agents** — visible in TMLR’s December stream; the title alone flags a useful evaluation direction: agent systems can degrade despite apparently correct subcomponents. ([jmlr.org](https://jmlr.org/tmlr/papers/))
+- **Adaptive Off-Policy Inference for M-Estimators Under Model Misspecification** — newly visible TMLR December item; worth monitoring given recurring interest in prediction-assisted and off-policy inference. ([jmlr.org](https://jmlr.org/tmlr/papers/))
+
+## Section 5: Discord Highlights
+
+**Dec 21 — Research brief highlights**
+
+Top papers:
+1. **Web2LongTraj** — Mines and expands natural web records into 10.6B long-horizon agent-trajectory tokens.
+2. **Guiding ML Research Agents through Effect Prediction and Observation** — Adds testable effect predictions and evidence ledgers to ML research agents.
+3. **MappedAttention** — Training-free virtual paging for sparse attention at million-token contexts.
+4. **Easy Scaling with Batched Transformers** — Multi-lane transformers make large-run scaling forecasts cheaper and more faithful.
+5. **SOLO** — Turns offline agent trajectories into self-supervised on-policy RL tasks.
+
+Full brief: <link inserted by workflow>
+
+```delivered_items_jsonl
+{"date_delivered":"2026-12-21","type":"paper","title":"Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training","authors_or_org":"Weize Liu, Yunhao Wang, Zongxia Li, Chen Qian, Chengcheng Xu, Jiangtao Guan, Feng Zhang","url":"https://arxiv.org/abs/2612.29491","memory":"Top 5 paper. Covered corpus-first mining and expansion of natural web records into audited long-horizon agent trajectories, AnchorStretch, ArtifactStitch, 10.6B trajectory tokens, OLMo-3 mid-training gains. Suppress arXiv, ICLR 2027, project-page, code, and social reposts unless corpus, operators, or empirical results materially change."}
+{"date_delivered":"2026-12-21","type":"paper","title":"Guiding ML Research Agents through Effect Prediction and Observation","authors_or_org":"Han Guo, Peijia Qin, Ruiyi Zhang, Pengtao Xie","url":"https://arxiv.org/abs/2612.30312","memory":"Top 5 paper. Covered EffectPreconception framework for ML research agents: pre-execution predicted effects, post-execution observation checks, persistent evidence ledger, Autoresearch/MLE-bench Lite/PostTrainBench results. Suppress arXiv/code/venue/social reposts unless framework or evaluation materially expands."}
+{"date_delivered":"2026-12-21","type":"paper","title":"MappedAttention: Grouping Similar Keys into Virtual Pages for Sparse Attention","authors_or_org":"Xiangzhong Ye, Qiuzhen Lin, Xiangtao Li, Ka-Chun Wong","url":"https://arxiv.org/abs/2612.30315","memory":"Top 5 paper. Covered training-free sparse-attention router grouping similar keys into virtual pages without KV movement, split-plane NVFP4 page keys, million-token Qwen4/DeepSeek/GLM results. Suppress arXiv/code/venue/social reposts unless routing algorithm, system implementation, or benchmarks materially change."}
+{"date_delivered":"2026-12-21","type":"paper","title":"Easy Scaling with Batched Transformers","authors_or_org":"Yuhang Zhou, Jianyu Wang, Xiangjun Fan, Chong Wang","url":"https://arxiv.org/abs/2612.31170","memory":"Top 5 paper. Covered batched transformers with multiple narrow lanes and learned doubly stochastic residual mixing, lane-count scaling axis, slice-based large-run forecasting, and 4.5B pre-registered forecast. Suppress arXiv/code/social/venue reposts unless architecture or scaling-law evidence materially changes."}
+{"date_delivered":"2026-12-21","type":"paper","title":"SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions","authors_or_org":"Ethan Mendes, Syrine Belakaria, Alan Ritter, Jennifer Neville, Jihoon Tack","url":"https://arxiv.org/abs/2612.31328","memory":"Top 5 paper. Covered self-supervised on-policy RL from offline agent interactions by replacing actions/observations with plausible alternatives and rewarding detection; compared to behavior cloning and world-model baselines. Suppress arXiv/code/venue/social reposts unless method or agent benchmark results materially expand."}
+{"date_delivered":"2026-12-21","type":"proceedings","title":"arXiv cs.LG new-submission stream for December 21 2026","authors_or_org":"arXiv cs.LG via borowiecki.dev mirror","url":"https://borowiecki.dev/list/cs.LG/new","memory":"Venue Watch. Covered Dec 21 2026 cs.LG stream with 143 new submissions and 422 total entries; highlighted clusters in agent trajectory training, research-agent evidence ledgers, sparse attention paging, batched Transformer scaling, self-supervised RL from offline interactions, reasoning RL, routing, and seed-noise accounting. Suppress repeat broad daily stream summary."}
+{"date_delivered":"2026-12-21","type":"proceedings","title":"arXiv cs.DB December 18 2026 new-submission batch","authors_or_org":"arXiv cs.DB via borowiecki.dev mirror","url":"https://borowiecki.dev/list/cs.DB/new","memory":"Venue Watch. Covered freshest cs.DB batch visible in crawl because arXiv has no weekend postings: Text-to-SQL clarification, fuzzy joins with shared features, optimal acyclic join planning / ESP in DuckDB, adaptive BFT leader management, privacy-preserving stream joins, GQL expressiveness, and related database-theory/systems items. Suppress repeat broad batch summary."}
+{"date_delivered":"2026-12-21","type":"proceedings","title":"TMLR December 2026 accepted papers incremental stream as of December 21","authors_or_org":"Transactions on Machine Learning Research","url":"https://jmlr.org/tmlr/papers/","memory":"Venue Watch. Covered current December 2026 TMLR stream additions including Correct Components, Worse Agents; Adaptive Off-Policy Inference; WebOperator; InfiniteHiP; biomedical encoder geometry; heterogeneous tabular preprocessing robustness; and related December agent/long-context/statistical-inference items. Suppress repeat Dec 21 incremental TMLR snapshot."}
+{"date_delivered":"2026-12-21","type":"paper","title":"Credit-Guided Scaffolding for Reinforcement Learning of LLM Reasoning","authors_or_org":"Guangming Lu, Huimin Han, Cong Feng, Mengyin Lu, Yu Sun","url":"https://arxiv.org/abs/2612.30147","memory":"Worth Watching. Covered transient teacher-reasoning scaffolding for RLVR that restores learning signal on hard sparse-reward reasoning problems and fades back to ordinary verifiable-reward RL. Suppress arXiv/code/social/venue reposts unless method or benchmark evidence materially expands."}
+{"date_delivered":"2026-12-21","type":"paper","title":"Optimal Optimization of Optimal Joins","authors_or_org":"Zheng Luo, Wim Van den Broeck, Sean Hoffmeister, Yisu Remy Wang","url":"https://arxiv.org/abs/2612.27524","memory":"Worth Watching / Venue Watch. Covered linear-time optimal join-tree construction for alpha-acyclic queries and ESP DuckDB planner implementation for optimal-join algorithms. Suppress arXiv/code/venue reposts unless algorithm, implementation, or benchmarks materially change."}
+{"date_delivered":"2026-12-21","type":"paper","title":"User-Intent Alignment in Text-to-SQL: Comparing Business-Intent and SQL-Realisation Clarification","authors_or_org":"Heeyong Eun","url":"https://arxiv.org/abs/2612.27249","memory":"Worth Watching / Venue Watch. Covered BIF vs SIF clarification for Text-to-SQL over BIRD, BIF-SIF combined results, and taxonomy of query-level regressions under oracle-assisted interaction. Suppress arXiv/code/venue reposts unless benchmark or clarification protocol materially expands."}
+{"date_delivered":"2026-12-21","type":"paper","title":"Correct Components, Worse Agents: Evidence of Composition Tax in Tool-Using LLM Agents","authors_or_org":"Fuguang Wang; TMLR","url":"https://jmlr.org/tmlr/papers/","memory":"Worth Watching and TMLR December 2026 item. Mentioned as newly visible paper on composition tax in tool-using LLM agents; not deeply summarized. Suppress TMLR/OpenReview repeats unless selected for deeper coverage or materially revised."}
+{"date_delivered":"2026-12-21","type":"paper","title":"Adaptive Off-Policy Inference for M-Estimators Under Model Misspecification","authors_or_org":"James Leiner, Robin Dunn, Aaditya Ramdas; TMLR","url":"https://jmlr.org/tmlr/papers/","memory":"Worth Watching and TMLR December 2026 item. Mentioned as relevant off-policy / adaptive inference paper under model misspecification. Suppress TMLR/OpenReview/code repeats unless selected for deeper coverage or materially revised."}
+```

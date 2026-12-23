@@ -1,0 +1,108 @@
+## Section 1: Top 5 Papers
+
+1. **Augmented Projection Pursuit for Debiased High-Dimensional Causal Inference**  
+   **Authors:** Meilin Wang, Wei Huang, Zheng Zhang  
+   **Venue/source:** arXiv / stat.ML  
+   **Date:** December 22, 2026  
+   **Link:** arXiv. ([arxiv.org](https://arxiv.org/abs/2612.36245))  
+   **Summary:** This is the most directly useful new causal/statistical paper in today’s stream. The authors target a recurring failure mode in high-dimensional semiparametric inference: nuisance density-ratio estimation is usually optimized as a prediction problem, not as a component whose errors contaminate the final causal estimand. APPDRE learns additive projection-pursuit density-ratio representations using both density-ratio and outcome information, then globally refits to obtain exact empirical balancing on the learned basis. The claims are strong: nonasymptotic rates governed by effective rather than ambient dimension, second-order nuisance-bias control, root-\(n\) normality, semiparametric efficiency, and multiplier-bootstrap inference without sample splitting.  
+   **Why you should care:** It is a promising bridge between flexible representation learning and classical debiased causal inference, especially for weighting-based estimands.
+
+2. **TiaoQi: A Solved Game as Exact Ground Truth for Concept Discovery and Its Validators**  
+   **Authors:** David Y. Liu  
+   **Venue/source:** arXiv; preliminary version at NeurIPS 2026 Interp4Discovery workshop  
+   **Date:** December 20, 2026  
+   **Link:** arXiv. ([arxiv.org](https://arxiv.org/abs/2612.35534))  
+   **Summary:** TiaoQi uses strongly solved Chinese checkers as a rare exact-ground-truth environment for mechanistic concept discovery. Instead of validating SAE or probe-derived “concepts” against human labels or model behavior alone, every concept claim can be checked against exact game values. The paper reports that a standard SAE pipeline finds a small number of real causal handles—39–62 per agent—whose overwriting shifts play as predicted, while also showing that common validation practices can pass shuffled-label controls or random directions. The central methodological point is excellent: interpretability benchmarks need ground truth not only for labels, but for validators.  
+   **Why you should care:** It sharpens the evaluation standard for representation interpretability: “readable” and “used by the model” are not equivalent.
+
+3. **CSForge: Towards Autonomous Construction of Verifiable Environments for Computer Science Research Agents**  
+   **Authors:** Shumin Wang, Yuexiang Xie, Xiaomeng Chu, Zhiqiang Wei, Ruohan Li, Yaliang Li, Yanyong Zhang  
+   **Venue/source:** arXiv / cs.LG  
+   **Date:** December 21, 2026  
+   **Link:** arXiv. ([arxiv.org](https://arxiv.org/abs/2612.35575))  
+   **Summary:** CSForge attacks a bottleneck that now matters for ML research agents: benchmark construction, not just agent modeling. It converts published CS papers and artifacts into executable research tasks via paper filtering, task synthesis, and environment deployment, then iteratively attacks and repairs evaluation protocols to remove shortcuts. In sampled papers across seven CS subfields, 86.8% of filter-passing construction attempts yielded executable environments and 80.0% passed human quality review. Six frontier models still struggled even with baseline methods and executable environments available. This looks like a serious step toward scalable, verifiable agent-evaluation infrastructure.  
+   **Why you should care:** Research-agent progress may be evaluation-limited; CSForge is infrastructure for turning real papers into executable, auditable tasks.
+
+4. **Online Conformal Risk Control with Regret Guarantees via Constrained Online Optimization**  
+   **Authors:** Christopher Yeh, Natalia Zhang, Yisong Yue, Adam Wierman  
+   **Venue/source:** arXiv / cs.LG  
+   **Date:** December 21, 2026  
+   **Link:** arXiv. ([arxiv.org](https://arxiv.org/abs/2612.35662))  
+   **Summary:** Existing online conformal methods usually guarantee long-run risk or miscoverage, but do not optimize the decision quality of the actions taken to maintain that guarantee. This paper formulates online conformal risk control as constrained online optimization: minimize decision regret subject to long-run safety constraints. The framework handles convex decision and safety losses, extends to monotone and discontinuous indicator-style losses common in conformal prediction, and covers optimized certainty-equivalent risk measures such as CVaR. Experiments show reduced cost while maintaining risk control.  
+   **Why you should care:** It pushes conformal prediction from “valid sets” toward deployable decision policies with explicit regret and safety tradeoffs.
+
+5. **Rethinking World Models: Turning Intermediate Results into Premises**  
+   **Authors:** Mohan Liu  
+   **Venue/source:** arXiv / cs.LG  
+   **Date:** December 20, 2026  
+   **Link:** arXiv. ([arxiv.org](https://arxiv.org/abs/2612.35533))  
+   **Summary:** This paper proposes that world models should explicitly discover, evaluate, and reuse intermediate propositions as premises, rather than treating latent states as opaque transition substrates. The author defines an ideal state machine for generating and checking intermediate representations, then trains a neural model to approximate it. The empirical claims are striking: with roughly one tenth of LeWM’s parameters and one epoch of training, the model improves mean success on four visual-control generalization sets by 16.25 points, and fitting the state machine to LeWM representations improves Push-T planning. Intervention experiments suggest the intermediate propositions are actually used.  
+   **Why you should care:** It aligns with a broader shift from monolithic world-model latents toward auditable, compositional, intervention-friendly internal state.
+
+## Section 2: Venue Watch
+
+- **arXiv December 23 stream — dense in agent evaluation, interpretability validation, conformal decision-making, causal inference, and database systems.** The cs.LG page lists 129 new submissions among 455 total entries for December 23; stat.ML lists 14 new submissions among 46 entries; cs.DB lists 11 new database submissions among 18 entries. The notable pattern is not a new tabular-FM model, but a wave of evaluation and systems infrastructure: CSForge for research-agent environments, TiaoQi for exact interpretability validation, online conformal risk control, APPDRE for causal inference, and several database-agent/vector/semantic-query systems. ([arxiv.org](https://arxiv.org/list/cs.LG/new))
+
+- **TMLR December 2026 stream: new top-of-page additions broaden into tables, causal discovery, Bayesian control, and scientific optimization.** Newly visible items include *Fortune: Formula-Driven Reinforcement Learning for LLM Reasoning over Complex Tables*, *GFCM: A Tail-Sensitive Mixed-Type Conditional Independence Test for Causal Discovery*, *Sample-Efficient Bayes-Adaptive Control by Active Inference Message Passing*, and several uncertainty, genomics, diffusion, graph, and fairness papers. The “complex tables” RL paper is especially relevant to Adam’s structured-data and LLM-over-tables interests; GFCM is the causal-discovery item to watch. ([jmlr.org](https://jmlr.org/tmlr/papers/))
+
+- **JMLR Volume 27 continues a late-year paper dump; papers 251–285 are now visible after the previously covered 245–250 tail.** The new tail includes work on distributed Poisson subsampling under measurement constraints, decentralized SGD, pseudo-time stepping for PINNs, robust Kalman TD learning, heavy-tailed bandits, approximate posterior calibration, nonlinear causal discovery, conformalized regression for bounded outcomes, one-shot federated conformal prediction, Bayesian causal effects with latent interference proxies, masked-diffusion schedules, physics-informed low-rank augmentation, diffusion-generated data for causal-effect estimation, and spectral-representation RL. This is worth tracking as a broad statistics/ML-theory release rather than a single-paper event. ([jmlr.org](https://www.jmlr.org/papers/v27/))
+
+- **NeurIPS/OpenReview governance moved again.** NeurIPS posted continued support for OpenReview, noting OpenReview’s plan to fund operations through submission fees beginning in 2027, NeurIPS’s prior $500,000 donations in December 2025 and 2026, and a forthcoming decision about how NeurIPS 2027 fees will be paid. This is not a research result, but it affects peer-review infrastructure and submission economics across the field. ([blog.neurips.cc](https://blog.neurips.cc/2026/12/15/our-continued-support-for-openreview/))
+
+## Section 3: Emerging Trends
+
+- **Evaluation infrastructure is becoming the research object.** CSForge, TiaoQi, CloudDBOpsBench, and recent agent-verification work all treat benchmark construction, validator reliability, and step-level evidence as first-class problems rather than peripheral tooling.
+
+- **Conformal methods are moving from prediction sets to operational decision policies.** Online conformal risk control, recent rolling/state-matched conformal work, and conformal audits under model shift all point toward “valid decisions under changing systems,” not just calibrated uncertainty.
+
+- **Semantic data systems are converging with long-context serving.** Replay-style bounded attention, semantic tags, semantic materialized views, and semantic-query cascades suggest a systems design space where databases and inference runtimes share indexing, provenance, and calibration responsibilities.
+
+- **Interpretability is getting stricter about ground truth.** TiaoQi and recent SAE/circuit benchmarks are pushing beyond plausibility and probe readout toward exact validators, causal interventions, and failure-mode audits.
+
+- **Causal inference papers are increasingly representation-aware.** APPDRE, recent causal tabular pretraining, causal FMs, latent-confounding methods, and causal representation learning all share a theme: learn representations, but certify how their errors enter estimands.
+
+## Section 4: Worth Watching
+
+- **Bayesian Active Ranking from Pairwise Comparisons** — a useful Bayesian framework for LLM leaderboards, reporting rankings that minimize posterior expected Kemeny distance and using Softmax Pairwise Risk for active pair selection. Suppress future leaderboard-method reposts unless it becomes a major evaluation standard. ([arxiv.org](https://arxiv.org/abs/2612.36136))
+
+- **CloudDBOpsBench** — 975 executable tasks across six cloud database products, with step-level references and safety/unsupported-claim diagnostics. This looks like a strong benchmark for database operations agents. ([arxiv.org](https://arxiv.org/abs/2612.36383))
+
+- **Co-Versioned Audit Inverse Views** — a database proposal for keeping records and measurement semantics in the same historical snapshot, useful for auditability when latent measurement models evolve. ([arxiv.org](https://arxiv.org/abs/2612.36642))
+
+- **HIG: A Balanced Hierarchical IVF Index for Efficient Range-Filtered Vector Search** — introduces a query-update geometric mean metric for dynamic filtered vector search and a two-level IVF plus portal-centroid refinement design. ([arxiv.org](https://arxiv.org/abs/2612.37231))
+
+- **Efficient Datalog Processing in Recursive SQL / SNaQL** — compiles Datalog with stratified negation into single SQL queries for nonlinear and mutually recursive workloads, making relational engines competitive with specialized Datalog systems. ([arxiv.org](https://arxiv.org/abs/2612.37274))
+
+- **Set-Circuits** — a unifying algebraic lens on factorized database representations, DNNF-like circuits, and compact set representations; likely useful for anyone thinking about query provenance, factorized joins, and compact enumerability. ([arxiv.org](https://arxiv.org/abs/2612.37541))
+
+## Section 5: Discord Highlights
+
+**Dec 23 research brief**
+
+Top papers:
+1. **Augmented Projection Pursuit for Debiased High-Dimensional Causal Inference** — outcome-guided density-ratio learning for efficient causal inference.
+2. **TiaoQi** — exact solved-game ground truth for validating interpretability claims and validators.
+3. **CSForge** — turns real CS papers into executable, verifiable research-agent environments.
+4. **Online Conformal Risk Control with Regret Guarantees** — conformal safety plus decision-regret guarantees.
+5. **Rethinking World Models** — intermediate propositions as reusable premises for world-model planning.
+
+Full brief: <link inserted by workflow>
+
+```delivered_items_jsonl
+{"date_delivered":"2026-12-23","type":"paper","title":"Augmented Projection Pursuit for Debiased High-Dimensional Causal Inference","authors_or_org":"Meilin Wang, Wei Huang, Zheng Zhang","url":"https://arxiv.org/abs/2612.36245","memory":"Top 5 paper. Covered APPDRE outcome-augmented projection-pursuit density-ratio estimation for high-dimensional causal/semiparametric inference, empirical balancing, root-n normality, semiparametric efficiency, and multiplier-bootstrap inference without sample splitting. Suppress arXiv/code/venue reposts unless theory or empirical scope materially changes."}
+{"date_delivered":"2026-12-23","type":"paper","title":"TiaoQi: A Solved Game as Exact Ground Truth for Concept Discovery and Its Validators","authors_or_org":"David Y. Liu","url":"https://arxiv.org/abs/2612.35534","memory":"Top 5 paper. Covered solved Chinese-checkers benchmark for exact validation of mechanistic concept-discovery claims and validators, including SAE causal handles and failures of shuffled-label/random-direction validation practices. Suppress arXiv/workshop/code/social reposts unless benchmark or validator results materially expand."}
+{"date_delivered":"2026-12-23","type":"paper","title":"CSForge: Towards Autonomous Construction of Verifiable Environments for Computer Science Research Agents","authors_or_org":"Shumin Wang, Yuexiang Xie, Xiaomeng Chu, Zhiqiang Wei, Ruohan Li, Yaliang Li, Yanyong Zhang","url":"https://arxiv.org/abs/2612.35575","memory":"Top 5 paper. Covered automated construction of executable/verifiable computer-science research-agent environments from papers and artifacts, including paper filtering, task synthesis, deployment, attack-and-repair evaluation protocols, and 86.8% executable / 80.0% human-quality results. Suppress future arXiv/code/dataset/venue reposts unless pipeline or environment dataset materially changes."}
+{"date_delivered":"2026-12-23","type":"paper","title":"Online Conformal Risk Control with Regret Guarantees via Constrained Online Optimization","authors_or_org":"Christopher Yeh, Natalia Zhang, Yisong Yue, Adam Wierman","url":"https://arxiv.org/abs/2612.35662","memory":"Top 5 paper. Covered online conformal risk control formulated as constrained online optimization, with decision-regret objective, long-run safety guarantees, discontinuous indicator losses, and CVaR/OCE extensions. Suppress arXiv/code/venue reposts unless guarantees or applications materially change."}
+{"date_delivered":"2026-12-23","type":"paper","title":"Rethinking World Models: Turning Intermediate Results into Premises","authors_or_org":"Mohan Liu","url":"https://arxiv.org/abs/2612.35533","memory":"Top 5 paper. Covered world-model design using intermediate propositions/premises, ideal state machine approximation, intervention evidence, small-parameter visual-control gains, and Push-T planning improvement. Suppress arXiv/code/project/venue reposts unless method or empirical evidence materially expands."}
+{"date_delivered":"2026-12-23","type":"proceedings","title":"arXiv cs.LG/stat.ML/cs.DB new-submission stream for December 23 2026","authors_or_org":"arXiv cs.LG, stat.ML, cs.DB","url":"https://arxiv.org/list/cs.LG/new","memory":"Venue Watch. Covered Dec 23 2026 arXiv streams: 129 new cs.LG submissions, 14 new stat.ML submissions, 11 new cs.DB submissions; themes in research-agent environments, interpretability validation, online conformal decision-making, causal inference, Bayesian ranking, semantic/vector database systems, and long-context serving. Suppress repeat broad daily stream summary."}
+{"date_delivered":"2026-12-23","type":"proceedings","title":"TMLR December 2026 accepted papers incremental update as of December 23","authors_or_org":"Transactions on Machine Learning Research","url":"https://jmlr.org/tmlr/papers/","memory":"Venue Watch. Covered newly visible December 2026 top-of-page additions including Fortune for complex-table reasoning, GFCM tail-sensitive mixed-type conditional independence testing, Sample-Efficient Bayes-Adaptive Control, uncertainty-aware genomics, diffusion/graph/fairness items, and broader December stream. Suppress repeat Dec 23 TMLR snapshot."}
+{"date_delivered":"2026-12-23","type":"venue_issue","title":"JMLR Volume 27 papers 251-285 tail as of December 23 2026","authors_or_org":"Journal of Machine Learning Research","url":"https://www.jmlr.org/papers/v27/","memory":"Venue Watch. Covered JMLR Volume 27 tail beyond prior 245-250 snapshot: distributed Poisson subsampling, decentralized SGD, PINNs, robust Kalman TD, heavy-tailed bandits, approximate posterior calibration, nonlinear causal discovery, conformalized bounded-outcome regression, one-shot federated conformal prediction, latent interference proxies, masked-diffusion schedules, diffusion-generated data for causal effects, and spectral-representation RL. Suppress repeat broad tail snapshot; future runs may cover post-285 papers."}
+{"date_delivered":"2026-12-23","type":"announcement","title":"NeurIPS continued support for OpenReview and 2027 submission-fee transition","authors_or_org":"NeurIPS Foundation Board / NeurIPS 2026 Communication Chairs","url":"https://blog.neurips.cc/2026/12/15/our-continued-support-for-openreview/","memory":"Venue Watch governance item. Covered Dec 15 2026 NeurIPS blog post supporting OpenReview’s move to per-submission funding in 2027, noting NeurIPS donations of $500,000 in Dec 2025 and Dec 2026 and forthcoming NeurIPS 2027 fee-payment details. Suppress repeat governance summaries unless policy or payment details materially change."}
+{"date_delivered":"2026-12-23","type":"paper","title":"Bayesian Active Ranking from Pairwise Comparisons: A Unified Framework for LLM Leaderboards","authors_or_org":"Muting He, Pangpang Liu, Will Wei Sun","url":"https://arxiv.org/abs/2612.36136","memory":"Worth Watching. Covered Bayesian active ranking framework for LLM leaderboards, posterior expected Kemeny ranking, ranking credibility, Softmax Pairwise Risk pair selection, and Chatbot Arena experiments. Suppress arXiv/code/venue reposts unless selected for deeper coverage or materially revised."}
+{"date_delivered":"2026-12-23","type":"benchmark","title":"CloudDBOpsBench: Fine-Grained Process Evaluation of Agents for Cloud Database Operations","authors_or_org":"Zhaoyan Hong, Zhenghao Ding, Junhao Lan, Xinwei Yu, Xinyi Zhang, Shuang Liu, Shuangqiao Wu, Wei Lu, Yun Luo, Xiaoyong Du","url":"https://arxiv.org/abs/2612.36383","memory":"Worth Watching benchmark. Covered 975 cloud database operations tasks across six products, 23 anomaly categories, step-level references, programmatic verification, and safety/unsupported-claim diagnostics for DB agents. Suppress arXiv/code/benchmark/venue reposts unless benchmark materially expands."}
+{"date_delivered":"2026-12-23","type":"paper","title":"Co-Versioned Audit Inverse Views: Keeping Data and Measurement Semantics in One Snapshot","authors_or_org":"Yusen Wu, Xiaotie Deng","url":"https://arxiv.org/abs/2612.36642","memory":"Worth Watching. Covered semantic snapshot invariant and co-versioned audit inverse views for latent measurements, versioned catalog semantics, deterministic replay, and numerical migration kernels. Suppress arXiv/code/venue reposts unless system or semantics materially change."}
+{"date_delivered":"2026-12-23","type":"software","title":"HIG: A Balanced Hierarchical IVF Index for Efficient Range-Filtered Vector Search","authors_or_org":"Sangqi Zhang, Liwei Wang, Shuhao Zhang, Yujie Shu, Qing Xie, Zhiyong Peng","url":"https://arxiv.org/abs/2612.37231","memory":"Worth Watching. Covered dynamically updatable two-level IVF index for range-filtered vector search with portal centroid graph refinement and QUGM query-update metric. Suppress arXiv/code/venue reposts unless index or benchmark evidence materially changes."}
+{"date_delivered":"2026-12-23","type":"software","title":"Efficient Datalog Processing in Recursive SQL / SNaQL","authors_or_org":"Amir Shaikhha, Anna Herlihy, Hung Ngo","url":"https://arxiv.org/abs/2612.37274","memory":"Worth Watching. Covered SNaQL compiler for Datalog with stratified negation into single recursive SQL queries supporting nonlinear and mutually recursive rules on unmodified SQL engines, with Umbra/Hyper/PostgreSQL evaluation. Suppress arXiv/code/venue reposts unless compiler or engine support materially changes."}
+{"date_delivered":"2026-12-23","type":"paper","title":"Set-Circuits: A Unifying Perspective on Factorised Representations","authors_or_org":"Cristian Riveros, Harry Vinall-Smeeth","url":"https://arxiv.org/abs/2612.37541","memory":"Worth Watching. Covered algebraic unification of factorized database representations, DNNF-like circuits, path multiset representations, enumerable compact sets, and tractability/succinctness questions. Suppress arXiv/venue reposts unless theory materially changes."}
+```
